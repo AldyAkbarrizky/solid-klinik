@@ -53,7 +53,7 @@ export default function AdminLayout({
             Layanan
           </Link>
           <Link
-            href="/"
+            href="/owner/dashboard"
             className="inline-flex min-h-9 items-center gap-2 rounded-md border border-cyan-200 bg-transparent px-3 text-sm font-bold text-cyan-950 no-underline hover:bg-cyan-50"
           >
             <Activity size={16} />

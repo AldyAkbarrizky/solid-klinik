@@ -8,7 +8,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState, type ReactNode, useEffect } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import type { DemoRole } from "@/lib/auth/demo-auth";
 
@@ -44,7 +44,7 @@ const shortcuts: Array<{
     role: "owner",
     label: "Owner",
     description: "Lihat ringkasan antrean hari ini.",
-    href: "/",
+    href: "/owner/dashboard",
     icon: <UserRoundCog size={22} aria-hidden="true" />,
   },
   {
@@ -60,12 +60,7 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const [error, setError] = useState("");
   const [busyRole, setBusyRole] = useState<DemoRole | "">("");
-  const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    const next = searchParams?.get("next");
-    if (next) setRedirectUrl(next);
-  }, [searchParams]);
+  const redirectUrl = searchParams?.get("next");
 
   async function login(role: DemoRole, fallbackHref: string) {
     setBusyRole(role);
@@ -82,7 +77,7 @@ function LoginForm() {
       if (!response.ok) throw new Error(data.error || "Login demo gagal.");
 
       // Use window.location for reliable cookie-based navigation
-      window.location.href = redirectUrl || fallbackHref;
+      window.location.assign(redirectUrl || fallbackHref);
     } catch (loginError) {
       setError(
         loginError instanceof Error ? loginError.message : "Login demo gagal.",

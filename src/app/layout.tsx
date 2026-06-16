@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Figtree, Noto_Sans } from "next/font/google";
+import { Open_Sans, Poppins } from "next/font/google";
 import "./globals.css";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const notoSans = Noto_Sans({
-  variable: "--font-noto-sans",
+const openSans = Open_Sans({
+  variable: "--font-open-sans",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Solid Klinik - Antrean Klinik",
-  description: "Sistem antrean dan registrasi klinik tahap awal.",
+  title: "Solid Klinik - Sistem Antrean & Registrasi Klinik",
+  description:
+    "Landing page Solid Klinik, sistem antrean dan registrasi klinik sebagai fondasi digitalisasi operasional.",
 };
 
 export default function RootLayout({
@@ -23,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${figtree.variable} ${notoSans.variable}`}>
+    <html lang="id" className={`${poppins.variable} ${openSans.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -5,6 +5,7 @@ const accessRules: Array<{ prefix: string; roles: DemoRole[] }> = [
   { prefix: "/admin", roles: ["clinic_admin"] },
   { prefix: "/receptionist", roles: ["clinic_admin", "receptionist"] },
   { prefix: "/staff", roles: ["clinic_admin", "staff"] },
+  { prefix: "/owner", roles: ["clinic_admin", "owner"] },
 ];
 
 export function middleware(request: NextRequest) {
@@ -23,5 +24,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/receptionist/:path*", "/staff/:path*"],
+  matcher: ["/admin/:path*", "/receptionist/:path*", "/staff/:path*", "/owner/:path*"],
 };

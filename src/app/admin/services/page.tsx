@@ -56,7 +56,10 @@ export default function AdminServicesPage() {
   }, []);
 
   useEffect(() => {
-    loadServices();
+    const timer = window.setTimeout(() => {
+      loadServices();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadServices]);
 
   function clearNotice() {

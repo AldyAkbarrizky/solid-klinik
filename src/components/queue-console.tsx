@@ -147,8 +147,6 @@ export function QueueConsole({ mode }: QueueConsoleProps) {
   >("connecting");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const spokenEventRef = useRef("");
-  const selectedServiceRef = useRef(selectedService);
-  selectedServiceRef.current = selectedService;
   const hasInitializedRef = useRef(false);
   const clock = useClock();
 
@@ -178,7 +176,6 @@ export function QueueConsole({ mode }: QueueConsoleProps) {
       window.clearInterval(timer);
     };
     // selectedService is intentionally excluded so polling does not reset user filters.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -222,7 +219,6 @@ export function QueueConsole({ mode }: QueueConsoleProps) {
       source.close();
     };
     // loadSummary intentionally uses the latest closure state managed by polling and actions.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode]);
 
   const filteredTickets = useMemo(() => {
@@ -281,7 +277,7 @@ export function QueueConsole({ mode }: QueueConsoleProps) {
     return tickets.filter((t) => t.serviceId === selectedService);
   }, [summary?.tickets, selectedService]);
 
-  const displayCurrent = useMemo(() => {
+  const displayCurrent = (() => {
     const candidates = [...displayTickets].filter(
       (t) => t.status === "called" || t.status === "serving",
     );
@@ -295,7 +291,7 @@ export function QueueConsole({ mode }: QueueConsoleProps) {
     }
     if (!selectedService) return summary?.current || null;
     return null;
-  }, [displayTickets, selectedService, summary?.current]);
+  })();
 
   const displayNext = useMemo(() => {
     return displayTickets.filter((t) => t.status === "waiting").slice(0, 8);
@@ -536,7 +532,10 @@ export function QueueConsole({ mode }: QueueConsoleProps) {
           </small>
         </div>
         <nav aria-label="Navigasi panel">
-          <Link className={mode === "overview" ? "active" : ""} href="/">
+          <Link
+            className={mode === "overview" ? "active" : ""}
+            href="/owner/dashboard"
+          >
             <Activity size={18} aria-hidden="true" />
             Ringkasan
           </Link>
