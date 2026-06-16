@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright mcp temp files
+.playwright-mcp/
+*.png
+
+# python cache
+__pycache__/
+*.pyc

@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Solid Klinik
 
-## Getting Started
+Solid Klinik adalah aplikasi web untuk sistem antrean klinik sebagai fondasi digitalisasi operasional klinik.
 
-First, run the development server:
+Implementasi saat ini mencakup **Tahap 1 - Antrean Klinik**:
+
+- Pembuatan nomor antrean per layanan/poli
+- Panel resepsionis
+- Panel petugas poli/loket
+- Display TV antrean
+- Status antrean: `waiting`, `called`, `serving`, `done`, `skipped`, `cancelled`
+- Realtime update via Server-Sent Events dengan fallback polling
+- Browser text-to-speech untuk display saat antrean dipanggil
+- PostgreSQL Neon + Drizzle ORM + Drizzle Kit
+
+## Setup
+
+Isi `.env`:
+
+```env
+DATABASE_URL="postgresql://..."
+NEXT_PUBLIC_CLINIC_NAME="Solid Klinik"
+NEXT_PUBLIC_BRANCH_NAME="Klinik Utama"
+```
+
+Install dependency:
+
+```bash
+npm install
+```
+
+Jalankan migration dan seed:
+
+```bash
+npm run db:migrate
+npm run db:seed
+```
+
+Jalankan aplikasi:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## URL Demo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Ringkasan: `http://localhost:3000`
+- Panel resepsionis: `http://localhost:3000/receptionist/queue`
+- Panel staff: `http://localhost:3000/staff/queue`
+- Display TV: `http://localhost:3000/display/main`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Script
 
-## Learn More
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run db:generate
+npm run db:migrate
+npm run db:push
+npm run db:seed
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Catatan
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tahap 1 tidak mengklaim integrasi SATUSEHAT/BPJS dan belum mencakup registrasi pasien lengkap atau RME. Fitur tersebut masuk tahap lanjutan sesuai roadmap di `docs/01-product-roadmap-6-tahap.md`.
